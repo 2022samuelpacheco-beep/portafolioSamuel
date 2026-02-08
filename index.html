@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Underground Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#000;
+  color:#fff;
+  font-family:Inter, sans-serif;
+}
+
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  padding:18px 60px;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  border-bottom:1px solid #fff;
+  background:rgba(0,0,0,.85);
+  z-index:100;
+}
+
+header .logo{
+  font-family:VT323;
+  letter-spacing:2px;
+}
+
+header nav a{
+  margin-left:25px;
+  font-size:12px;
+  color:#fff;
+  text-decoration:none;
+  opacity:.6;
+  transition:opacity .2s ease;
+}
+
+header nav a:hover{
+  opacity:1;
+}
+
+header nav a.active{
+  opacity:1;
+  
+}
+
+
+
+/* HERO */
+.hero{
+  width:100%;
+  height:100vh;              /* pantalla completa */
+  background:url("img/imgPortada.png") center/cover no-repeat;
+  position:relative;
+  
+
+  display:flex;
+  align-items:flex-start;      /* contenido abajo */
+}
+
+
+
+.hero-content{
+  width:100%;
+  padding:140px 60px;        /* posición exacta */
+  display:flex;
+  justify-content:space-evenly;
+  
+  align-items:center;
+}
+
+/* IZQUIERDA */
+.hero-left small{
+  font-size:11px;
+  letter-spacing:2px;
+  opacity:.7;
+}
+
+.hero-left h1{
+  margin-top:30px;
+  font-family:VT323;
+  font-size:90px;            /* GRANDE como la referencia */
+  line-height:0.9;
+}
+
+.hero-left h1 span{
+  color:#777;
+}
+
+/* DERECHA */
+.hero-right{
+  max-width:460px;
+  text-align:left;
+}
+
+.hero-right p{
+  margin-bottom:18px;
+}
+
+.hero-right button{
+  background:transparent;
+  border:1px solid #fff;
+  color:#fff;
+  padding:10px 22px;
+  margin-right:10px;
+  font-size:11px;
+}
+
+.hero-right button:hover{
+  background:#fff;
+  color:#000;
+}
+
+
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at center, transparent 40%, #000 85%);
+}
+.hero *{position:relative;z-index:2}
+
+.hero small{
+  font-size:11px;
+  opacity:.7;
+  letter-spacing:2px;
+}
+.hero h1{
+  margin-top:40px;
+  font-family:VT323;
+  font-size:158px;
+  line-height:.9;
+}
+.hero h1 span{
+  color:#777;
+}
+
+.hero-right{
+  margin-top:50px;
+  max-width:380px;
+}
+.hero-right p{
+  margin-bottom:20px;
+}
+.hero-right button{
+  background:transparent;
+  border:1px solid #fff;
+  color:#fff;
+  padding:10px 20px;
+  margin-right:10px;
+  font-size:15px;
+}
+.hero-right button:hover{
+  background:#fff;
+  color:#000;
+}
+.tags{
+  margin-top:20px;
+  font-size:11px;
+  opacity:.6;
+}
+
+/* MANIFESTO */
+.manifesto{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+.manifesto h2{
+  font-family:VT323;
+  font-size:150px;
+  line-height:1.1;
+}
+.manifesto h2 span{
+  color:#777;
+}
+.manifesto p{
+  max-width:520px;
+  margin:25px auto;
+  opacity:.75;
+  font-size:14px;
+}
+.cross{
+  letter-spacing:10px;
+  opacity:.6;
+  margin:20px 0;
+}
+
+/* FEATURED WORK */
+.featured{
+  width: 100%;
+  min-height: 100vh;          /* pantalla completa */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.featured h3{
+  font-family:VT323;
+  margin-bottom:40px;
+  font-size:80px;
+}
+.gallery{
+  width: 50%;
+  min-height: 50%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 12px;
+  padding: 60px;
+}
+
+
+.gallery img{
+  width: 100%;
+  min-height: 100%;
+  object-fit: cover;        /* CLAVE */
+  border: 1px solid #fff;
+  filter: grayscale(100%) contrast(140%);
+  opacity:2;
+}
+
+.gallery .tall{
+  grid-row:span 1;
+}
+
+/* ===== GLITCH HOVER IMAGES ===== */
+
+.gallery img{
+  position: relative;
+  transition: transform .15s ease;
+}
+
+/* capas glitch */
+.gallery img::before,
+.gallery img::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:inherit;
+  background-size:cover;
+  mix-blend-mode:screen;
+  opacity:0;
+  pointer-events:none;
+}
+
+/* hover principal */
+.gallery img:hover{
+  transform: scale(1.02);
+  animation: glitch-shift .25s steps(2) infinite;
+}
+
+/* capa roja */
+.gallery img:hover::before{
+  opacity:.7;
+  transform: translate(-4px, 0);
+  filter: contrast(200%) brightness(1.2);
+}
+
+/* capa azul */
+.gallery img:hover::after{
+  opacity:.7;
+  transform: translate(4px, 0);
+  filter: contrast(200%) brightness(1.2);
+}
+
+/* animación */
+@keyframes glitch-shift{
+  0%{ transform: translate(0,0); }
+  20%{ transform: translate(-2px,1px); }
+  40%{ transform: translate(2px,-1px); }
+  60%{ transform: translate(-1px,2px); }
+  80%{ transform: translate(1px,-2px); }
+  100%{ transform: translate(0,0); }
+}
+
+
+/* VIEW ALL PROJECTS BUTTON */
+.view-all{
+  margin-top: 40px;
+  padding: 14px 32px;
+  border: 1px solid #fff;
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-decoration: none;
+  transition: all .2s ease;
+}
+
+.view-all:hover{
+  background: #fff;
+  color: #000;
+}
+
+
+
+
+
+/* NAV GRID */
+.nav-grid{
+  padding:120px 220px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+ 
+
+  
+}
+.nav-box{
+  border:1px solid #fff;
+  padding:60px;
+  text-align:center;
+  transition: all .2s ease;
+   text-decoration: none;
+   color: white;
+}
+
+.nav-box:hover{
+  background: #ffffff;
+  color: #000;
+}
+
+
+
+
+.nav-box h4{
+  margin-top:20px;
+  font-size:16px;
+}
+
+/* FOOTER LINKS */
+.footer-nav a{
+  color:#fff;
+  text-decoration:none;
+  margin-right:12px;
+  font-size:12px;
+  opacity:.6;
+  transition: all .2s ease;
+}
+
+.footer-nav a:hover{
+  opacity:1;
+  
+}
+
+/* footer general */
+footer{
+  border-top:1px solid #fff;
+  padding:30px 60px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:12px;
+  opacity:.6;
+  text-decoration: none;
+}
+
+footer:hover{
+  opacity:1;
+}
+
+
+/* NOISE */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:url("noise.png");
+  opacity:.04;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">UNDERGROUND</div>
+  <nav>
+    <a href="index.html" class="active">HOME</a>
+    <a href="projects.html">PROJECTS</a>
+    <a href="about.html" >ABOUT</a>
+    <a href="portfolio.html">PORTFOLIO</a>
+    <a href="contact.html">CONTACT</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+
+    <div class="hero-left">
+      <small>— ART · DESIGN · EXPRESSION</small>
+
+      <h1>
+        UNDERGROUND<br>
+        <span>PORTFOLIO </span>
+      </h1>
+    </div>
+
+    <div class="hero-right">
+      <p>Raw. Unfiltered. Non-Corporate.</p>
+      <button onclick="location.href='projects.html'">VIEW WORK</button>
+      <button onclick="location.href='about.html'">ABOUT</button>
+
+
+      <div class="tags">
+        + POST-PUNK &nbsp; + INDUSTRIAL &nbsp; + EXPERIMENTAL
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<section class="manifesto">
+  <div class="cross">+ + +</div>
+  <h2>
+    THIS IS NOT DESIGN.<br>
+    THIS IS <span>EXPRESSION.</span>
+  </h2>
+  <p>
+    We reject the polished. We embrace the raw.
+    This portfolio is an act of rebellion against
+    corporate aesthetics and sanitized creativity.
+    Every pixel is intentional.
+  </p>
+  <div class="cross">+ + +</div>
+</section>
+
+<section class="featured" id="featured">
+  <h3>FEATURED WORK</h3>
+
+  <div class="gallery">
+    <img class="tall" src="img/imgProyect1.png">
+    <img src="img/imgproyect3.png">
+    <img src="img/imgproyect4.png">
+    <img src="img/imgproyect2.png">
+  </div>
+
+  <a href="projects.html" class="view-all">
+    VIEW ALL PROJECTS
+  </a>
+</section>
+
+
+<section class="nav-grid">
+  <a href="projects.html" class="nav-box"><h4>PROJECT</h4></a>
+  <a href="about.html" class="nav-box"><h4>ABOUT</h4></a>
+  <a href="portfolio.html" class="nav-box"><h4>PORTFOLIO</h4></a>
+  <a href="contact.html" class="nav-box"><h4>CONTACT</h4></a>
+
+</section>
+
+
+
+
+<footer>
+  <nav class="footer-nav">
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="about.html">About</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <div class="copyright">
+    © 2026 Underground Portfolio
+  </div>
+</footer>
+
+
+</body>
+</html>

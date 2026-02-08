@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Portfolio — Underground</title>
+
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+/* ===== BASE ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#000;
+  color:#fff;
+  font-family:Inter,sans-serif;
+  padding-top:80px;
+}
+
+/* ===== HEADER ===== */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:18px 60px;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  border-bottom:1px solid #fff;
+  background:rgba(0,0,0,.9);
+  z-index:100;
+}
+.logo{font-family:VT323;letter-spacing:2px}
+header nav a{
+  margin-left:25px;
+  font-size:12px;
+  color:#fff;
+  text-decoration:none;
+  opacity:.6;
+}
+header nav a.active,
+header nav a:hover{opacity:1;text-decoration:none}
+
+
+
+
+
+
+/* ===== MODAL GLITCH ===== */
+.modal img{
+  animation: modalGlitch .25s steps(2);
+}
+
+@keyframes modalGlitch{
+  0%{filter:none;transform:translate(0,0)}
+  25%{filter:contrast(200%) brightness(120%);transform:translate(-6px,2px)}
+  50%{filter:invert(1);transform:translate(6px,-2px)}
+  75%{filter:none;transform:translate(-2px,4px)}
+  100%{filter:none;transform:translate(0,0)}
+}
+
+
+
+
+
+
+/* ===== HERO ===== */
+.portfolio-hero{
+  height:60vh;
+  padding:0 60px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  border-bottom:1px solid #fff;
+}
+.portfolio-hero h1{
+  font-family:VT323;
+  font-size:125px;
+}
+.portfolio-hero small{
+  font-size:12px;
+  letter-spacing:2px;
+  opacity:.6;
+}
+
+/* ===== GRID ===== */
+.portfolio-grid{
+  padding:100px 60px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+}
+.portfolio-item{
+  position:relative;
+  overflow:hidden;
+  border:1px solid #fff;
+  cursor:pointer;
+}
+.portfolio-item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:grayscale(100%) contrast(140%);
+  transition:transform .4s ease;
+}
+.portfolio-item:hover img{
+  transform:scale(1.08);
+}
+
+/* ===== BUTTON ===== */
+.portfolio-cta{
+  text-align:center;
+  margin-bottom:120px;
+}
+.portfolio-cta a{
+  border:1px solid #fff;
+  padding:12px 30px;
+  color:#fff;
+  text-decoration:none;
+  font-size:12px;
+}
+.portfolio-cta a:hover{
+  background:#fff;
+  color:#000;
+}
+
+/* ===== MODAL ===== */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.95);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:200;
+}
+.modal img{
+  max-width:90%;
+  max-height:90%;
+  border:1px solid #fff;
+}
+.modal.active{display:flex}
+.modal-close{
+  position:absolute;
+  top:30px;
+  right:40px;
+  font-size:14px;
+  cursor:pointer;
+  opacity:.7;
+}
+.modal-close:hover{opacity:1}
+
+/* ===== FOOTER ===== */
+footer{
+  border-top:1px solid #fff;
+  padding:30px 60px;
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  opacity:.6;
+}
+footer:hover{opacity:1}
+footer a{
+  color:#fff;
+  text-decoration:none;
+  margin-right:14px;
+  opacity:.6;
+}
+footer a:hover{opacity:1;text-decoration:none}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">UNDERGROUND</div>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="projects.html">PROJECTS</a>
+    <a href="about.html">ABOUT</a>
+    <a href="portfolio.html" class="active">PORTFOLIO</a>
+    <a href="contact.html">CONTACT</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="portfolio-hero">
+  <h1>PORTFOLIO</h1>
+  <small>COMPLETE ARCHIVE</small>
+</section>
+
+<!-- GRID -->
+<section class="portfolio-grid">
+
+  <div class="portfolio-item"><img src="img/projectweb1.png"></div>
+  <div class="portfolio-item"><img src="img/projectweb1.2.png"></div>
+  <div class="portfolio-item"><img src="img/projectweb2.png"></div>
+  <div class="portfolio-item"><img src="img/imgProyect1.png"></div>
+
+  <div class="portfolio-item"><img src="img/imgproyect2.png"></div>
+  <div class="portfolio-item"><img src="img/imgproyect3.png"></div>
+  <div class="portfolio-item"><img src="img/imgproyect4.png"></div>
+  <div class="portfolio-item"><img src="img/imgproyect5.png"></div>
+
+  <div class="portfolio-item"><img src="img/imgproyect6.png"></div>
+  <div class="portfolio-item"><img src="img/backgroundproject.png"></div>
+  <div class="portfolio-item"><img src="img/imgbackgroundAbout.png"></div>
+  <div class="portfolio-item"><img src="img/imgPortada.png"></div>
+
+</section>
+
+<div class="portfolio-cta">
+  <a href="contact.html">GET IN TOUCH</a>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <span class="modal-close" id="close">CLOSE ✕</span>
+  <img id="modal-img">
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="about.html">About</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div>© 2026 Underground Portfolio</div>
+</footer>
+
+<!-- JS -->
+<script>
+const items = document.querySelectorAll('.portfolio-item img');
+const modal = document.getElementById('modal');
+const modalImg = document.getElementById('modal-img');
+const close = document.getElementById('close');
+
+items.forEach(img=>{
+  img.addEventListener('click',()=>{
+    modal.classList.add('active');
+    modalImg.src = img.src;
+  });
+});
+
+close.addEventListener('click',()=>modal.classList.remove('active'));
+modal.addEventListener('click',e=>{
+  if(e.target === modal) modal.classList.remove('active');
+});
+</script>
+
+</body>
+</html>
